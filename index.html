@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://unpkg.com/@scanapp/qr-code-scanner"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f4f4f9; }
+        #reader { width: 100%; max-width: 500px; margin: auto; }
+        .btn { padding: 15px 25px; background: #0088cc; color: white; border: none; border-radius: 10px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h2>Maktab Davomat Skaneri</h2>
+    <div id="reader"></div>
+    <div id="result" style="margin-top: 20px; font-weight: bold; color: green;"></div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function onScanSuccess(decodedText) {
+            document.getElementById('result').innerText = "O'qildi: " + decodedText;
+            // Botga ma'lumot yuborish
+            tg.sendData(decodedText);
+            tg.close();
+        }
+
+        let html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+        html5QrcodeScanner.render(onScanSuccess);
+    </script>
+</body>
+</html>
